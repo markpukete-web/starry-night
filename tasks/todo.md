@@ -19,8 +19,7 @@ your recommendations").
 - The main checkout's `node_modules`: `npm ci` run, Vite now matches the lockfile's 8.3.8.
 - The Stack line in `CLAUDE.md` approves `leva` and `@react-three/postprocessing`. Neither is installed after the
   branch. No edit: the line grants permission and does not claim they are installed.
-- Next performance slice: finding 3 of the October review, the street's start-up dip on Mark's phone. It needs his
-  phone with `?perf=1`.
+- No performance item is open. Finding 3 of the October review was closed on 2026-11-15 (`a89d873`).
 
 ## Pickup — 2026-11-15 (13:45): the audit's remainder is merged. Only Mark's items are open
 

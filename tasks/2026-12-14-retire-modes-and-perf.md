@@ -102,9 +102,9 @@ Mark's word, 2026-12-14 evening: "Yes go ahead with all your recommendations". S
    pixels by one level. Decided: not now. The diorama meets its bar on every measured device, and the lanes are the
    brushstroke look the bar protects. It comes back only if a real device reads the diorama under 60 fps.
 3. No settled scene misses a locked bar on a measured device. The diorama reads 11.2 ms on this Mac and 60 fps on
-   Mark's iPhone, and the street reads 60 there once settled (lesson 2026-10-30). The open item is finding 3 of the
-   October review: the street's start-up dip of over 10 s at 25–32 fps on his phone, and the failures on a first
-   load. It needs his phone with `?perf=1`, as before.
+   Mark's iPhone, and the street reads 60 there once settled (lesson 2026-10-30). Finding 3 of the October review, the
+   street's start-up dip and the failures on a first load, was closed with no change on 2026-11-15 (Mark: "Close
+   them, go with your recommendations", `a89d873`). No performance item is open.
 4. Lossless re-compression of the six data PNGs a visitor downloads: zlib's `Z_FILTERED` strategy with `memLevel` 9
    saves 137,805 bytes of 3,529,131 (3.9%, 1.4% of a cold visit), every decoded pixel identical. It puts about 3.4 MB
    of new binary files into git history, so it is Mark's call (lesson 2026-11-14, "Ask before a large binary").
