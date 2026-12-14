@@ -24,7 +24,7 @@ The full history, 2026-06-13 to 2026-10-30, is in `tasks/archive/2026-10-30-less
   trim's subagent found it. Mark chose the code (2026-10-30, after the archive).
 - A Tunable that no code reads is removed, on Mark's word. "Instanced stroke budget: start 8,000 desktop / 3,000
   mobile" went on 2026-11-14 (audit item 23): the only number near it was the retired mode's `count` knob
-  (`src/scene/StreamlineSky.tsx:188`). The Stack's line that called `App.tsx` a scaffold went with it. 2026-11-14
+  (`src/scene/StreamlineSky.tsx:188`, removed with the retired modes on 2026-12-14). The Stack's line that called `App.tsx` a scaffold went with it. 2026-11-14
 
 ## Mark's taste and the gates
 
@@ -262,6 +262,14 @@ The full history, 2026-06-13 to 2026-10-30, is in `tasks/archive/2026-10-30-less
   2026-10-16 rule that frame rate needs a headed window holds for the locked case, not for an unlocked comparison. 2026-10-30
 - Read a frame rate only once the scene has settled. The street's start-up dip ran past 10 seconds on Mark's iPhone and
   read 25 to 32 fps, and the settled reading was 60. The lighter view waits 8 seconds after ready for this reason. 2026-10-30
+- The moving sky's cost is per pixel. At 2400 × 1350 the shipped sky read 11.0–11.4 ms, the strokes drawn flat
+  6.5–7.0 and the outline alone 7.7. Shipped minus outline-only, about 3.4 ms, is the lanes and the light. At the phone
+  viewport all three read 2.6. No same-pixel change was tried. `tasks/2026-12-14-retire-modes-and-perf.md`. 2026-12-14
+- Another session's work shows in a timing run, and the machine check sees none of it. A Swift compile and Quota
+  Finch's `redraw-measure` ran beside the sky probe. Before a timing run, list the top processes by CPU. 2026-12-14
+- The main checkout's `node_modules` can lag its lockfile. It held Vite 8.0.16 while the lockfile has pinned 8.3.8
+  since `0502fd9`. A fresh worktree's install took 8.3.8, and its worker read 1,311 bytes smaller for that reason
+  alone. Compare builds only from trees that `npm ci` installed from the same lockfile. 2026-12-14
 
 ## Rendering and shaders
 
@@ -294,7 +302,6 @@ The full history, 2026-06-13 to 2026-10-30, is in `tasks/archive/2026-10-30-less
 - Signed flow has a direction. Align its sign again wherever flow values move. `2026-07-16 · Mark's live catch`
 - Integrate streamlines in the painting's UV space, carrying a heading that never reverses. `2026-06-13 · Heading continuity`
 - Overlapping translucent flat-colour strokes average into a milky field. `2026-06-22 · Brush-dab smear fix`
-- The 2D `LivingPainting` base flow stays at 0, because its advection blurs the painting. `2026-06-22 · Base-flow advection re-blurs`
 - `skySwirls.ts` is the one swirl table for the CPU and the GPU. `2026-06-22 · Shared swirl table`
 - Repeated procedural strips read as clapboard, and a wider procedural mark is still procedural. `2026-10-05 · The paint medium matters`, `2026-10-05 · Increasing mark width`
 - The moving sky takes one colour per stroke. The cypress's colour follows the stroke, because one colour averages the bands it crosses. `2026-10-22 · One colour per ribbon`
@@ -413,8 +420,6 @@ The full history, 2026-06-13 to 2026-10-30, is in `tasks/archive/2026-10-30-less
 - Centring hides overflow. Span and wrap instead, then measure with `getBoundingClientRect`. `2026-07-27 · The layout bug`
 - Stack chrome in one flow, because a fixed offset encodes a row count. `2026-10-28 · A fixed offset`
 - Vite's first run reloads the page. Reload before believing an odd HMR error. `2026-06-14 · HMR gotcha`
-- Production aliases leva to a stub, and `tsc` still checks against the real leva. `2026-06-15 · leva out of the prod bundle`
-- A leva knob in a geometry `useMemo`'s deps rebuilds the strokes on each change. Uniform and material knobs update live. `2026-06-14 · Live vs rebuild`
 - Grep for a prior version before building a tool. `2026-06-24 · The endpoint`
 
 ## Assets and offline bakes
@@ -504,7 +509,8 @@ The full history, 2026-06-13 to 2026-10-30, is in `tasks/archive/2026-10-30-less
 - Run a sweep on the committed head, or say which build it read. `2026-10-25 · A sweep belongs`
 - In zsh, use `${=VAR}`, avoid `status`, and brace variables before a colon. `2026-10-25 · zsh reads`
 - Run a watch loop's command once by hand first. `2026-10-11 · A shell watch loop`
-- A waiter matches a process name, never its own text. `2026-10-29 · A waiter must not match`
+- A waiter matches a process name, never its own text. `2026-10-29 · A waiter must not match`. Repeated 2026-12-14: a
+  `pgrep -f` for another session's builds matched the waiter's own `bash -c` line, so it could never see quiet.
 - Kill jobs by name or pid file, never by wrapper, and wipe the output folder before a re-run. `2026-10-13 · A killed wrapper`
 - Use absolute paths in parallel shell calls. `2026-10-29 · The shell's cwd`
 - Rule out a dead server before blaming a proxy. `2026-10-13 · Rule out the dead server`

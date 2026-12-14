@@ -5,6 +5,23 @@ The open work, with one pickup at the top. The history up to 2026-11-15 is in `t
 2026-11-15 points into that archive, at the same line. Its unchecked boxes sit inside superseded pickups. This file
 names only what is still open.
 
+## Pickup — 2026-12-14 (evening): the retired modes removed, on a local branch for Mark's review
+
+Mark: "delete half the codebase without breaking anything, improve performance for this project." The record is
+`tasks/2026-12-14-retire-modes-and-perf.md`. The branch `chore/retire-modes` (worktree `../starry-night-retire`) is
+pushed for review. It removes the `?mode=` routes, `leva` and `@react-three/postprocessing`: about 3% of `src` and
+`scripts`, not half. The frames match `main` byte for byte. Mark took every recommendation ("Yes go ahead with all
+your recommendations").
+
+- [ ] Mark: merge the PR once Codex's review is answered and the preview reads right.
+- The cheaper lane and light shader: not now. It returns only if a real device reads the diorama under 60 fps.
+- The lossless PNG re-compression (138 kB a cold visit): parked for the next re-bake of the assets.
+- The main checkout's `node_modules`: `npm ci` run, Vite now matches the lockfile's 8.3.8.
+- The Stack line in `CLAUDE.md` approves `leva` and `@react-three/postprocessing`. Neither is installed after the
+  branch. No edit: the line grants permission and does not claim they are installed.
+- Next performance slice: finding 3 of the October review, the street's start-up dip on Mark's phone. It needs his
+  phone with `?perf=1`.
+
 ## Pickup — 2026-11-15 (13:45): the audit's remainder is merged. Only Mark's items are open
 
 Mark, about 09:30, from his phone: "Take the lead and keep tackling the rest of the items without me. Work that needs
