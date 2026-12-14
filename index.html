@@ -210,7 +210,7 @@
         var a = q.get('arrival')
         var arrived = false
         try { arrived = sessionStorage.getItem('starry-night:arrived') === '1' } catch (e) {}
-        var plays = q.get('street') !== '1' && (q.get('mode') ?? 'diorama') === 'diorama' && (a === '1' || (a !== '0' && !arrived))
+        var plays = q.get('street') !== '1' && (a === '1' || (a !== '0' && !arrived))
         if (!plays || matchMedia('(prefers-reduced-motion: reduce)').matches) document.getElementById('boot').remove()
         // an uncaught error, a failed load (the bundle, a throw in a render) or an unhandled rejection (R3F's, with no
         // WebGL), and the cue stops promising

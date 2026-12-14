@@ -241,7 +241,7 @@ test('A13 the curtain\'s script in index.html removes it on every page that will
     assert.deepEqual(failed, ['arrival-failed', 'arrival-failed'], 'the script listens for errors in the capture phase and for rejections')
     return removed
   }
-  // App.tsx: arrival = !street && (arrival === '1' || (arrival !== '0' && !arrivedThisSession())), in mode diorama, not reduced
+  // App.tsx: arrival = !street && (arrival === '1' || (arrival !== '0' && !arrivedThisSession())), not reduced
   assert.equal(run(''), false, 'a first plain visit keeps it')
   assert.equal(run('?mode=diorama&sky=light'), false)
   assert.equal(run('', { blocked: true }), false, 'a blocked store plays the opening, as arrivedThisSession does')
@@ -250,7 +250,6 @@ test('A13 the curtain\'s script in index.html removes it on every page that will
   assert.equal(run('?arrival=0'), true)
   assert.equal(run('?street=1'), true)
   assert.equal(run('?street=1&arrival=1'), true)
-  assert.equal(run('?mode=relief'), true)
   assert.equal(run('', { reduced: true }), true)
   assert.equal(run('?arrival=1', { reduced: true }), true)
 })

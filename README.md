@@ -20,13 +20,11 @@ Node new enough to strip TypeScript natively; Vercel builds on 24.x.
 
 ### Routes and switches
 
-`mode` defaults to `diorama`, which is what a visitor gets.
+Every visit opens the orbitable 3D diorama. The earlier `?mode=` experiments (the flat painting, canopy and relief)
+were removed on 2026-12-14. Git history before that date keeps them. A `mode` in the query is ignored.
 
 | Query | Effect |
 |---|---|
-| `?mode=diorama` | the shipped orbitable 3D diorama (default) |
-| `?mode=painting` | the flat 2D route — any value that is not `diorama`/`canopy`/`relief` lands here |
-| `?mode=canopy` · `?mode=relief` | earlier experiments, kept for comparison |
 | `&clean=1` | hides all visitor chrome — how captures stay comparable |
 | `&debug=flow` · `&debug=stage` | sky only · foreground only |
 | `&view=orbit` | the orbit-preset camera instead of the home pose |

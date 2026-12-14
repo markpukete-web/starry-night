@@ -1,10 +1,8 @@
-// Tuning defaults: the bridge between the dev leva panel and the baked, shipped defaults.
+// Tuning defaults: the baked, shipped defaults.
 //
 // `sky-tuning.json` holds the current default for every tunable control. Components read it via
-// `tuned(key, factory)` for their leva `value`, so the saved file IS the default the panel opens on
-// AND the value the production stub bakes in (leva is aliased to a stub at build time — see
-// vite.config.ts). The dev-only "set as default" button POSTs the live panel values to the
-// `/__set-tuning` writer (dev server middleware), which rewrites this JSON.
+// `tuned(key, factory)`. The alive tuner's dev-only "set as default" button POSTs its knobs to the
+// `/__set-tuning` writer (dev server middleware, vite.config.ts), which merges them into this JSON.
 import saved from './sky-tuning.json'
 
 const TUNING = saved as Record<string, number>
@@ -17,8 +15,8 @@ export function tuned(key: string, factory: number): number {
 
 /**
  * POST the current panel values to the dev-only tuning writer, which merges them into `sky-tuning.json`.
- * Dev-only in practice: it is reached only from the "set as default" buttons (the leva panel on the 2D
- * route, the alive tuner on the diorama), which never render in production. The server allowlists +
+ * Dev-only in practice: it is reached only from the alive tuner's "set as default" button, which works
+ * only against the dev server. The server allowlists +
  * type-checks every field, so the client need not pre-validate. Saving triggers an HMR reload, so a panel
  * snaps to the just-saved defaults. Resolves once the server has written the file and rejects otherwise,
  * so a caller can report success only when it is true (Codex, PR #8); it also logs either way.
