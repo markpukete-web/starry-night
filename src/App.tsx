@@ -1,6 +1,4 @@
-import { Canvas } from '@react-three/fiber'
-import { Stats } from '@react-three/drei'
-import { Suspense, lazy, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { DioramaExperience } from './scene/DioramaExperience'
 import type { SkyStyle } from './scene/PaintingFlowSky3D'
 import { ALIVE_DEFAULTS, ALIVE_KNOBS, clampAliveKnob, hasAliveKnobs, readAliveTuning, type AliveTuning } from './scene/skyAlive'
@@ -11,14 +9,6 @@ import { dropBootCurtainUnlessKept } from './bootCurtain'
 import { isStreetMode } from './scene/streetEntry'
 import { VisitorChrome } from './VisitorChrome'
 import type { LighterState } from './scene/lighterView'
-
-// The retired modes load only when their `?mode=` link opens them, so the diorama's script carries none of them, nor
-// leva or the postprocessing they bring (the performance review's finding 7, tasks/2026-10-30-perf-review.md)
-const Leva = lazy(() => import('leva').then((m) => ({ default: m.Leva })))
-const LivingPainting = lazy(() => import('./scene/LivingPainting').then((m) => ({ default: m.LivingPainting })))
-const StreamlineSky = lazy(() => import('./scene/StreamlineSky').then((m) => ({ default: m.StreamlineSky })))
-const CanopyExperience = lazy(() => import('./scene/CanopyExperience').then((m) => ({ default: m.CanopyExperience })))
-const ReliefExperience = lazy(() => import('./scene/ReliefExperience').then((m) => ({ default: m.ReliefExperience })))
 
 const TUNER_STORAGE_KEY = 'starry-night:alive-tuning'
 
@@ -62,7 +52,6 @@ export default function App() {
   )
   const [skyFailed, setSkyFailed] = useState(false)
   const params = new URLSearchParams(typeof window !== 'undefined' ? window.location.search : '')
-  const mode = params.get('mode') ?? 'diorama'
   const clean = params.get('clean') === '1'
   // The lighter view (src/scene/lighterView.ts): offered once the diorama has settled, if its frames stay under the bar.
   // `?slow=1` offers it at once, so the card can be seen and captured
@@ -116,65 +105,29 @@ export default function App() {
         onToggleOriginal={() => setShowOriginal((shown) => !shown)}
         sky={sky}
         skyFailed={skyFailed}
-        // only the 3D diorama has the two skies; the flat 2D route never shows the choice
-        onToggleSky={mode === 'diorama' ? () => setSky((current) => (current === 'moving' ? 'light' : 'moving')) : undefined}
-        lighterOffer={mode === 'diorama' && lighter === 'offered' ? { accept: () => setLighter('lighter'), keep: () => setLighter('full') } : undefined}
+        onToggleSky={() => setSky((current) => (current === 'moving' ? 'light' : 'moving'))}
+        lighterOffer={lighter === 'offered' ? { accept: () => setLighter('lighter'), keep: () => setLighter('full') } : undefined}
       />
-      {tune && mode === 'diorama' && <AliveTuner tuning={aliveTuning} defaults={SHIPPED_ALIVE} onChange={onTune} touch={touch} />}
+      {tune && <AliveTuner tuning={aliveTuning} defaults={SHIPPED_ALIVE} onChange={onTune} touch={touch} />}
     </>
   )
 
-  if (mode === 'canopy') {
-    return (
-      <Suspense fallback={null}>
-        <CanopyExperience clean={clean} reduced={motionPaused} />
-      </Suspense>
-    )
-  }
-
-  if (mode === 'relief') {
-    return (
-      <Suspense fallback={null}>
-        <ReliefExperience clean={clean} reduced={motionPaused} />
-      </Suspense>
-    )
-  }
-
-  if (mode === 'diorama') {
-    return (
-      <DioramaExperience
-        clean={clean}
-        reduced={motionPaused}
-        sky={sky}
-        still={reduced}
-        alive={alive}
-        aliveTuning={aliveTuning}
-        touch={touch}
-        arrival={arrival}
-        portal={portal}
-        lighter={lighter === 'lighter'}
-        onSlow={lighter === 'watching' ? () => setLighter((current) => (current === 'watching' ? 'offered' : current)) : undefined}
-        onSkyFailed={setSkyFailed}
-      >
-        {chrome}
-      </DioramaExperience>
-    )
-  }
-
   return (
-    <main className="visitor-shell">
-      {/* dev-only tuning panel — hidden while comparing so it doesn't cover the painting */}
-      <Suspense fallback={null}>
-        <Leva hidden={!import.meta.env.DEV || showOriginal} theme={{ sizes: { rootWidth: '360px', controlWidth: '150px' } }} />
-      </Suspense>
-      <Canvas frameloop="always" dpr={[1, 1.5]} gl={{ preserveDrawingBuffer: true }}>
-        <Suspense fallback={null}>
-          <LivingPainting paused={motionPaused} />
-          <StreamlineSky paused={motionPaused} />
-        </Suspense>
-        {import.meta.env.DEV && <Stats />}
-      </Canvas>
+    <DioramaExperience
+      clean={clean}
+      reduced={motionPaused}
+      sky={sky}
+      still={reduced}
+      alive={alive}
+      aliveTuning={aliveTuning}
+      touch={touch}
+      arrival={arrival}
+      portal={portal}
+      lighter={lighter === 'lighter'}
+      onSlow={lighter === 'watching' ? () => setLighter((current) => (current === 'watching' ? 'offered' : current)) : undefined}
+      onSkyFailed={setSkyFailed}
+    >
       {chrome}
-    </main>
+    </DioramaExperience>
   )
 }

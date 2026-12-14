@@ -28,16 +28,8 @@ button {
   display: block;
 }
 
-.canopy-shell {
-  background: #07132e;
-}
-
 .diorama-shell {
   background: #06112a;
-}
-
-.relief-shell {
-  background: #07132e;
 }
 
 .visitor-shell.is-clean-capture .visitor-title,

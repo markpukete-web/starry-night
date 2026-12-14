@@ -4,13 +4,8 @@ import * as fs from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 // The only fields the tuning endpoint will persist (an allowlist: anything else is dropped). They map 1:1 to
-// src/scene/sky-tuning.json (see src/scene/tuning.ts). Two panels write them. The dev leva panel, which only the
-// retired `?mode=painting` routes mount, writes the first fourteen: the living painting's base (churnSpeed,
-// flowAmount) and the streamline sky's churn. The alive tuner (`?tune=1`) writes the last eight.
+// src/scene/sky-tuning.json (see src/scene/tuning.ts). The alive tuner (`?tune=1`) is the one panel that writes them.
 const TUNING_FIELDS = new Set([
-  'churnSpeed', 'flowAmount',
-  'count', 'speed', 'opacity', 'strokeWidth', 'points', 'stepSize',
-  'pulseScale', 'shimmerMix', 'shimmerSpeed', 'shimmerScale', 'bristleFreq', 'bristleAmp',
   // make-it-alive A's knobs (src/AliveTuner.tsx "set as default")
   'aliveGust', 'aliveLift', 'aliveShimmer', 'aliveBreath',
   // the second pass's knobs (the cypress flicker, the window glimmer)
@@ -59,8 +54,8 @@ function skyTuningWriter(): Plugin {
               else throw new Error(`invalid value for ${key}`)
             }
             const file = fileURLToPath(new URL('./src/scene/sky-tuning.json', import.meta.url))
-            // Merge into the file rather than replace it: two panels save here (the 2D leva panel its fourteen
-            // keys, the alive tuner its eight), and either save used to wipe the other's defaults (Codex, PR #8).
+            // Merge into the file rather than replace it: the file also holds the sky's keys, which no panel writes,
+            // and a replacing save would wipe them (Codex, PR #8).
             let existing: Record<string, unknown> = {}
             try {
               const current: unknown = JSON.parse(fs.readFileSync(file, 'utf8'))
@@ -82,13 +77,6 @@ function skyTuningWriter(): Plugin {
 }
 
 // https://vite.dev/config/
-// In production (`vite build`) we alias `leva` to a tiny stub so the dev-only tuning panel's library is
-// left out of the shipped bundle; dev (`vite serve`) uses the real leva. The stub returns the baked
-// default values, so the production look is identical.
-export default defineConfig(({ command }) => ({
+export default defineConfig({
   plugins: [react(), skyTuningWriter()],
-  resolve:
-    command === 'build'
-      ? { alias: { leva: fileURLToPath(new URL('./src/dev/leva-stub.ts', import.meta.url)) } }
-      : undefined,
-}))
+})

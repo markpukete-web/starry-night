@@ -4,9 +4,8 @@ import { saveDefaults } from './scene/tuning'
 
 /**
  * Mark's tuner for make-it-alive A (`?tune=1`): sliders for its eight knobs (A's four, the second pass's flicker and glimmer, B's surge and D1's bend), live on the sky through uniforms,
- * the way the dev leva panel worked for the 2D sky (Mark, 2026-10-13: "you need to build the tool so that I can
- * tune myself"). Plain React, so it exists on every build, the Vercel preview and a phone included; leva is
- * aliased out of production. On the dev server "set as default" writes the values to sky-tuning.json (the
+ * built so Mark can tune himself (2026-10-13: "you need to build the tool so that I can tune myself"). Plain React,
+ * so it exists on every build, the Vercel preview and a phone included. On the dev server "set as default" writes the values to sky-tuning.json (the
  * shipped defaults) through the same `/__set-tuning` writer; elsewhere "copy" puts them on the clipboard.
  */
 const STEP: AliveTuning = { gust: 0.01, lift: 0.01, shimmer: 0.05, breath: 0.1, flicker: 0.05, glimmer: 0.05, surge: 0.05, bend: 0.05 }
